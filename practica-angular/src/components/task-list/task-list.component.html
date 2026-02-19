@@ -1,0 +1,24 @@
+<div class="mt-3">
+  <h4>Lista de tareas</h4>
+  <select [(ngModel)]="filtro" class="form-select mb-3">
+    <option>Todas</option>
+    <option>Pendiente</option>
+    <option>En progreso</option>
+    <option>Completada</option>
+  </select>
+
+  <div *ngIf="filteredTasks.length === 0" class="alert alert-info">
+    No hay tareas para mostrar.
+  </div>
+
+  <div *ngFor="let task of filteredTasks" class="card mb-2 p-2">
+    <h5>{{ task.titulo }}</h5>
+    <p>{{ task.descripcion }}</p>
+    <span class="badge bg-secondary">{{ task.estado }}</span>
+    <div class="mt-2">
+      <button (click)="updateStatus(task.id, 'Pendiente')" class="btn btn-warning btn-sm">Pendiente</button>
+      <button (click)="updateStatus(task.id, 'En progreso')" class="btn btn-info btn-sm">En progreso</button>
+      <button (click)="updateStatus(task.id, 'Completada')" class="btn btn-success btn-sm">Completada</button>
+    </div>
+  </div>
+</div>
